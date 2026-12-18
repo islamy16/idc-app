@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Idrisiyyah Data Center</title>
+  <meta name="description" content="Pendataan jamaah dan zawiyah Tarekat Idrisiyyah">
+  <meta name="theme-color" content="#0B3D2A">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Splash: menutupi layar sampai sesi dicek, supaya yang sudah login tidak melihat Login berkedip -->
+  <div id="splash" role="status" aria-label="Memuat aplikasi">
+    <svg class="mihrab" viewBox="0 0 64 72" aria-hidden="true">
+      <path d="M8 68V30C8 14 19 4 32 4s24 10 24 26v38" fill="none" stroke="#C9A03B" stroke-width="5"/>
+      <path d="M19 68V32c0-9 5-16 13-16s13 7 13 16v36" fill="none" stroke="#1B8057" stroke-width="5"/>
+    </svg>
+    <p>Idrisiyyah Data Center</p>
+  </div>
+
+  <!-- Login -->
+  <main id="login" hidden>
+    <div class="login-hero">
+      <svg class="mihrab kecil" viewBox="0 0 64 72" aria-hidden="true">
+        <path d="M8 68V30C8 14 19 4 32 4s24 10 24 26v38" fill="none" stroke="#C9A03B" stroke-width="5"/>
+        <path d="M19 68V32c0-9 5-16 13-16s13 7 13 16v36" fill="none" stroke="#1B8057" stroke-width="5"/>
+      </svg>
+      <h1>Idrisiyyah<br>Data Center</h1>
+      <p>Pendataan jamaah dan zawiyah</p>
+    </div>
+    <div class="login-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab aktif" role="tab" data-mode="pengurus" aria-selected="true">Pengurus</button>
+        <button class="tab" role="tab" data-mode="admin" aria-selected="false">Admin pusat</button>
+      </div>
+      <form id="form-pengurus" autocomplete="on">
+        <label for="lg-user">Username</label>
+        <input id="lg-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="lg-pass">Kata sandi</label>
+        <div class="input-aksi">
+          <input id="lg-pass" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="lg-lihat" class="ikon-teks" aria-label="Tampilkan kata sandi">Lihat</button>
+        </div>
+        <p class="pesan-error" id="lg-error" role="alert" hidden></p>
+        <button class="btn utama besar" type="submit" id="lg-kirim">Masuk</button>
+        <p class="bantuan">Lupa kata sandi? Hubungi admin pusat untuk direset.</p>
+      </form>
+      <div id="form-admin" hidden>
+        <p class="bantuan kiri">Admin pusat masuk dengan akun Google yang sudah didaftarkan.</p>
+        <p class="pesan-error" id="lg-error-admin" role="alert" hidden></p>
+        <button class="btn google besar" id="lg-google" type="button">Masuk dengan Google</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Aplikasi -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <h2 id="judul-halaman">Beranda</h2>
+      <div id="aksi-atas"></div>
+    </header>
+    <div id="banner-offline" class="banner" hidden>Tidak ada koneksi internet. Data terbaru belum bisa dimuat.</div>
+    <section id="view" aria-live="polite"></section>
+    <nav id="nav" class="bottomnav" aria-label="Menu utama"></nav>
+  </div>
+
+  <div id="sheet-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/config.js"></script>
+  <script src="/api.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
